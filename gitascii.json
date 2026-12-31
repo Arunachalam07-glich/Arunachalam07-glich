@@ -13,8 +13,8 @@
         "height": 90
       },
       "config": {
-        "animationType": "fade-in",
-        "animationPreviewKey": 5,
+        "animationType": "none",
+        "animationPreviewKey": 6,
         "animationEasing": "ease-in",
         "animationDuration": 600
       },
@@ -45501,8 +45501,8 @@
         "hideDecorations": false,
         "contrast": 0,
         "brightness": -35,
-        "animationType": "typewriter",
-        "animationPreviewKey": 9,
+        "animationType": "none",
+        "animationPreviewKey": 10,
         "animationDuration": 3000,
         "animationDelay": 900,
         "animationEasing": "ease-in",
@@ -45526,8 +45526,8 @@
         "height": 280
       },
       "config": {
-        "animationType": "fade-in",
-        "animationPreviewKey": 17,
+        "animationType": "none",
+        "animationPreviewKey": 18,
         "animationDuration": 600,
         "animationEasing": "ease-in",
         "lockAspectRatio": true,
@@ -45558,8 +45558,8 @@
         "height": 208
       },
       "config": {
-        "animationType": "fade-in",
-        "animationPreviewKey": 1,
+        "animationType": "none",
+        "animationPreviewKey": 2,
         "langsLayout": "bars",
         "hideLangsArr": [],
         "hideLangs": "",
@@ -45613,8 +45613,8 @@
         ],
         "theme": "dark",
         "perLine": 4,
-        "animationType": "fade-in",
-        "animationPreviewKey": 3,
+        "animationType": "none",
+        "animationPreviewKey": 4,
         "animationEasing": "ease-in",
         "lockAspectRatio": true,
         "animationDuration": 600
@@ -45637,8 +45637,8 @@
         "height": 120
       },
       "config": {
-        "animationType": "fade-in",
-        "animationPreviewKey": 1,
+        "animationType": "none",
+        "animationPreviewKey": 2,
         "animationDuration": 600
       },
       "locked": false,
@@ -45661,8 +45661,8 @@
         "repoCardHeight": 66,
         "showRepoForks": true,
         "showRepoUpdated": true,
-        "animationType": "fade-in",
-        "animationPreviewKey": 1,
+        "animationType": "none",
+        "animationPreviewKey": 2,
         "lockAspectRatio": false,
         "hideDecorations": true,
         "hideBorder": true,
@@ -45707,8 +45707,8 @@
         "socialUrls": {
           "github": "https://github.com/Arunachalam07-glich"
         },
-        "animationType": "fade-in",
-        "animationPreviewKey": 1,
+        "animationType": "none",
+        "animationPreviewKey": 2,
         "lockAspectRatio": true,
         "animationDuration": 600
       },
@@ -45731,7 +45731,7 @@
   "templateId": "terminal",
   "profileSlug": "default",
   "metadata": {
-    "revision": "rev_1798744154480_7xcgh",
-    "updatedAt": "2026-12-31T19:09:18.107Z"
+    "revision": "rev_1798745157307_apl3i",
+    "updatedAt": "2026-12-31T19:26:01.142Z"
   }
 }
