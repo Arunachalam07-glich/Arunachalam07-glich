@@ -14,8 +14,9 @@
       },
       "config": {
         "animationType": "fade-in",
-        "animationPreviewKey": 2,
-        "animationEasing": "ease-in"
+        "animationPreviewKey": 5,
+        "animationEasing": "ease-in",
+        "animationDuration": 600
       },
       "locked": false,
       "visible": true,
@@ -45527,7 +45528,7 @@
       "config": {
         "animationType": "fade-in",
         "animationPreviewKey": 17,
-        "animationDuration": 1500,
+        "animationDuration": 600,
         "animationEasing": "ease-in",
         "lockAspectRatio": true,
         "showEmail": true,
@@ -45570,7 +45571,8 @@
         "animationEasing": "ease-in",
         "lockAspectRatio": true,
         "customTitle": "",
-        "accentColor": "#c5ff4a"
+        "accentColor": "#c5ff4a",
+        "animationDuration": 600
       },
       "locked": false,
       "visible": true,
@@ -45614,7 +45616,8 @@
         "animationType": "fade-in",
         "animationPreviewKey": 3,
         "animationEasing": "ease-in",
-        "lockAspectRatio": true
+        "lockAspectRatio": true,
+        "animationDuration": 600
       },
       "locked": false,
       "visible": true,
@@ -45635,7 +45638,8 @@
       },
       "config": {
         "animationType": "fade-in",
-        "animationPreviewKey": 1
+        "animationPreviewKey": 1,
+        "animationDuration": 600
       },
       "locked": false,
       "visible": true,
@@ -45666,7 +45670,8 @@
           "FOOTPRINT",
           "mini-gnome",
           "developer-activity"
-        ]
+        ],
+        "animationDuration": 600
       },
       "locked": false,
       "visible": true,
@@ -45704,7 +45709,8 @@
         },
         "animationType": "fade-in",
         "animationPreviewKey": 1,
-        "lockAspectRatio": true
+        "lockAspectRatio": true,
+        "animationDuration": 600
       },
       "locked": false,
       "visible": true,
@@ -45725,7 +45731,7 @@
   "templateId": "terminal",
   "profileSlug": "default",
   "metadata": {
-    "revision": "rev_1798743998434_0aipe",
-    "updatedAt": "2026-12-31T19:06:42.927Z"
+    "revision": "rev_1798744154480_7xcgh",
+    "updatedAt": "2026-12-31T19:09:18.107Z"
   }
 }
