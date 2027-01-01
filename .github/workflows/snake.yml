@@ -1,45 +1,83 @@
 name: GitHub Snake Game
-
 on:
-  # Schedule the workflow to run daily at midnight UTC
   schedule:
     - cron: "0 0 * * *"
-  # Allow manual triggering of the workflow
   workflow_dispatch:
-  # Trigger the workflow on pushes to the main branch
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/snake.yml'
+      - 'scripts/calendar_snake.py'
+      - 'scripts/test_calendar_snake.py'
+      - 'scripts/portfolio_activity.py'
+      - 'scripts/test_portfolio_activity.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: snake-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'production' }}
+  cancel-in-progress: false
+
 jobs:
   generate:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
     steps:
-      # Step 1: Checkout the repository
-      - name: Checkout Repository
-        uses: actions/checkout@v3
-      # Step 2: Generate the snake animations
-      - name: Generate GitHub Contributions Snake Animations
-        uses: Platane/snk@v3
+      - uses: actions/checkout@v4
         with:
-          # GitHub username to generate the animation for
-          github_user_name: ${{ github.repository_owner }}
-          # Define the output files and their configurations
-          github_token: ${{ secrets.SNAKE_TOKEN }}
-          outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
-            dist/ocean.gif?color_snake=orange&color_dots=#bfd6f6,#8dbdff,#64a1f4,#4b91f1,#3c7dd9
+          persist-credentials: false
+      - name: Install image dependency
+        run: |
+          python3 -m venv .snake-venv
+          .snake-venv/bin/python -m pip install Pillow==12.1.1
+      - name: Test calendar and year rollover
+        run: .snake-venv/bin/python -m unittest discover -s scripts -p test_calendar_snake.py -v
+      - name: Test portfolio maintenance
+        run: python3 -m unittest discover -s scripts -p test_portfolio_activity.py -v
+      - name: Fetch and verify exact calendar; generate animations
         env:
-          GITHUB_TOKEN: ${{ secrets.SNAKE_TOKEN }}
-      # Step 3: Deploy the generated files to the 'output' branch
+          SNAKE_TOKEN: ${{ secrets.SNAKE_TOKEN }}
+        run: .snake-venv/bin/python scripts/calendar_snake.py
       - name: Deploy to Output Branch
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: output
-          # Optionally, you can set a custom commit message
           commit_message: "Update snake animation [skip ci]"
+
+  portfolio_maintenance:
+    # Runs daily and on manual dispatch; never publishes from PRs.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Test public metadata maintenance
+        run: python3 -m unittest discover -s scripts -p test_portfolio_activity.py -v
+      - name: Refresh public project metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/portfolio_activity.py
+      - name: Publish genuine metadata changes only
+        run: |
+          git add -- scripts/public_project_activity.json
+          if git diff --cached --quiet; then
+            echo "No project changes; skipping commit."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore: refresh automated public project metadata"
+          git push origin HEAD:main
